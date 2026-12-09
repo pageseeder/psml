@@ -176,6 +176,18 @@ class MarkdownSerializerDiffTest {
   }
 
   @Test
+  void testDeletedHeadingKeepsParaNumbering() throws IOException {
+    String xml = "<fragment" + NS + " id='1'><para numbered='true'>A</para><para numbered='true'>B</para>"
+        + "<heading diff:delete='true' del:level='2'><diff:del>Old</diff:del></heading>"
+        + "<para numbered='true'>C</para>"
+        + "<heading diff:insert='true' level='2'><diff:ins>New</diff:ins></heading>"
+        + "<para numbered='true'>D</para></fragment>";
+    String md = toMarkdown(xml);
+    assertTrue(md.contains("(c) C"), md);
+    assertTrue(md.contains("(a) D"), md);
+  }
+
+  @Test
   void testInsertedInlineElement() throws IOException {
     String xml = "<para" + NS + ">See <xref diff:insert='true' href='a.psml' ins:href='true'><diff:ins>Doc</diff:ins></xref>.</para>";
     assertEquals("See **<ins>Doc</ins>**.", toMarkdown(xml));

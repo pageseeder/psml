@@ -878,8 +878,8 @@ public class MarkdownSerializer {
         out.append('#');
       }
       out.append(' ');
-      // Paragraph numbering restarts after any heading
-      state.resetParaPrefix();
+      // Paragraph numbering restarts after any heading, except one that was deleted
+      if (!(this.diff && state.inherited == DiffOperation.DELETE)) state.resetParaPrefix();
       if (prefix != null) {
         out.append(clean(prefix)).append(' ');
       } else if ("true".equals(attr(heading, "numbered"))) {
