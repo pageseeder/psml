@@ -24,6 +24,7 @@ import java.io.*;
 import java.util.Objects;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 final class MarkdownSerializerTest {
 
@@ -215,6 +216,66 @@ final class MarkdownSerializerTest {
     MarkdownSerializer serializer = new MarkdownSerializer();
     StringWriter out = new StringWriter();
     serializer.serialize(psml, out);
+  }
+
+  @Test
+  void testNumberedParaResetAfterHeading() {
+    String psml = "<fragment id=\"1\">"
+        + "<para numbered=\"true\">A</para>"
+        + "<para numbered=\"true\">B</para>"
+        + "<heading level=\"2\">Next</heading>"
+        + "<para numbered=\"true\">C</para>"
+        + "<heading level=\"2\" numbered=\"true\">Numbered</heading>"
+        + "<para numbered=\"true\" indent=\"2\">D</para>"
+        + "</fragment>";
+    String md = toMarkdown(psml);
+    assertTrue(md.contains("(a) A"), md);
+    assertTrue(md.contains("(b) B"), md);
+    assertTrue(md.contains("(a) C"), md);
+    assertTrue(md.contains("(i) D"), md);
+  }
+
+  @Test
+  void testNumberedParaAlphaAndRoman() {
+    StringBuilder psml = new StringBuilder("<fragment id=\"1\">");
+    for (int i = 0; i < 28; i++) {
+      psml.append("<para numbered=\"true\" indent=\"2\">R").append(i + 1).append("</para>");
+    }
+    psml.append("</fragment>");
+    String md = toMarkdown(psml.toString());
+    assertTrue(md.contains("(i) R1\n"), md);
+    assertTrue(md.contains("(ii) R2\n"), md);
+    assertTrue(md.contains("(iv) R4\n"), md);
+    assertTrue(md.contains("(ix) R9\n"), md);
+    assertTrue(md.contains("(xxviii) R28\n"), md);
+  }
+
+  @Test
+  void testAlphaNumbering() {
+    assertEquals("a", MarkdownSerializer.State.toAlpha(1, 'a'));
+    assertEquals("z", MarkdownSerializer.State.toAlpha(26, 'a'));
+    assertEquals("aa", MarkdownSerializer.State.toAlpha(27, 'a'));
+    assertEquals("ab", MarkdownSerializer.State.toAlpha(28, 'a'));
+    assertEquals("az", MarkdownSerializer.State.toAlpha(52, 'a'));
+    assertEquals("ba", MarkdownSerializer.State.toAlpha(53, 'a'));
+    assertEquals("zz", MarkdownSerializer.State.toAlpha(702, 'a'));
+    assertEquals("aaa", MarkdownSerializer.State.toAlpha(703, 'a'));
+    assertEquals("AA", MarkdownSerializer.State.toAlpha(27, 'A'));
+    assertEquals("AB", MarkdownSerializer.State.toAlpha(28, 'A'));
+    // Same results as PublicationNumbering
+    for (int i = 1; i <= 800; i++) {
+      assertEquals(org.pageseeder.psml.toc.PublicationNumberingAccess.loweralpha(i), MarkdownSerializer.State.toAlpha(i, 'a'));
+      assertEquals(org.pageseeder.psml.toc.PublicationNumberingAccess.upperalpha(i), MarkdownSerializer.State.toAlpha(i, 'A'));
+    }
+  }
+
+  @Test
+  void testRomanNumbering() {
+    assertEquals("I", MarkdownSerializer.State.toRoman(1));
+    assertEquals("IV", MarkdownSerializer.State.toRoman(4));
+    assertEquals("XIV", MarkdownSerializer.State.toRoman(14));
+    assertEquals("XL", MarkdownSerializer.State.toRoman(40));
+    assertEquals("MCMXCIV", MarkdownSerializer.State.toRoman(1994));
   }
 
   private static String toMarkdown(String text) {

@@ -130,7 +130,7 @@ public class MarkdownSerializer {
     return text.replaceAll("\\s+", " ");
   }
 
-  private static class State {
+  static class State {
 
     private final Deque<Name> context = new ArrayDeque<>();
 
@@ -237,20 +237,69 @@ public class MarkdownSerializer {
       for (int i = indent + 1; i < paraPrefix.length; i++) {
         paraPrefix[i] = 0;
       }
+      int n = paraPrefix[indent];
       switch (indent) {
         case 0:
-          return "(" + ((char) ('a' + (paraPrefix[0] - 1))) + ") ";
         case 1:
-          return "(" + ((char) ('a' + (paraPrefix[1] - 1))) + ") ";
+          return "(" + toAlpha(n, 'a') + ") ";
         case 2:
-          return "(" + ((char) ('i' + (paraPrefix[2] - 1))) + ") ";
+          return "(" + toRoman(n).toLowerCase(Locale.ROOT) + ") ";
         case 3:
-          return "(" + ((char) ('A' + (paraPrefix[3] - 1))) + ") ";
+          return "(" + toAlpha(n, 'A') + ") ";
         case 4:
-          return "(" + ((char) ('I' + (paraPrefix[4] - 1))) + ") ";
+          return "(" + toRoman(n) + ") ";
         default:
           return "";
       }
+    }
+
+    /**
+     * Reset the paragraph numbering, paragraph numbers restart after each heading.
+     */
+    void resetParaPrefix() {
+      Arrays.fill(paraPrefix, 0);
+    }
+
+    /**
+     * Returns the alphabetic numbering using the same convention as
+     * {@code PublicationNumbering}: a, b, ..., z, aa, ab, ..., az, ba, ..., zz, aaa, ...
+     *
+     * @param n     the number (1-based)
+     * @param first the first letter ('a' or 'A')
+     */
+    static String toAlpha(int n, char first) {
+      if (n <= 0) return String.valueOf(n);
+      StringBuilder out = new StringBuilder();
+      int remaining = n;
+      while (remaining > 0) {
+        remaining--;
+        out.insert(0, (char) (first + remaining % 26));
+        remaining /= 26;
+      }
+      return out.toString();
+    }
+
+    private static final int[] ROMAN_VALUES = {1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1};
+    private static final String[] ROMAN_SYMBOLS = {"M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I"};
+
+    /**
+     * Returns the uppercase roman numeral for the specified number.
+     *
+     * <p>Falls back on decimal for numbers outside the range 1-3999.
+     *
+     * @param n the number (1-based)
+     */
+    static String toRoman(int n) {
+      if (n <= 0 || n >= 4000) return String.valueOf(n);
+      StringBuilder out = new StringBuilder();
+      int remaining = n;
+      for (int i = 0; i < ROMAN_VALUES.length; i++) {
+        while (remaining >= ROMAN_VALUES[i]) {
+          out.append(ROMAN_SYMBOLS[i]);
+          remaining -= ROMAN_VALUES[i];
+        }
+      }
+      return out.toString();
     }
 
     boolean isDescendantOf(Name name) {
@@ -870,6 +919,8 @@ public class MarkdownSerializer {
         out.append('#');
       }
       out.append(' ');
+      // Paragraph numbering restarts after any heading
+      state.resetParaPrefix();
       if (prefix != null) {
         out.append(clean(prefix)).append(' ');
       } else if ("true".equals(attr(heading, "numbered"))) {
