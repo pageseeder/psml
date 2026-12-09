@@ -250,25 +250,6 @@ final class MarkdownSerializerTest {
     assertTrue(md.contains("(xxviii) R28\n"), md);
   }
 
-  @Test
-  void testAlphaNumbering() {
-    assertEquals("a", MarkdownSerializer.State.toAlpha(1, 'a'));
-    assertEquals("z", MarkdownSerializer.State.toAlpha(26, 'a'));
-    assertEquals("aa", MarkdownSerializer.State.toAlpha(27, 'a'));
-    assertEquals("ab", MarkdownSerializer.State.toAlpha(28, 'a'));
-    assertEquals("az", MarkdownSerializer.State.toAlpha(52, 'a'));
-    assertEquals("ba", MarkdownSerializer.State.toAlpha(53, 'a'));
-    assertEquals("zz", MarkdownSerializer.State.toAlpha(702, 'a'));
-    assertEquals("aaa", MarkdownSerializer.State.toAlpha(703, 'a'));
-    assertEquals("AA", MarkdownSerializer.State.toAlpha(27, 'A'));
-    assertEquals("AB", MarkdownSerializer.State.toAlpha(28, 'A'));
-    // Same results as PublicationNumbering
-    for (int i = 1; i <= 800; i++) {
-      assertEquals(org.pageseeder.psml.toc.PublicationNumberingAccess.loweralpha(i), MarkdownSerializer.State.toAlpha(i, 'a'));
-      assertEquals(org.pageseeder.psml.toc.PublicationNumberingAccess.upperalpha(i), MarkdownSerializer.State.toAlpha(i, 'A'));
-    }
-  }
-
   private static String toMarkdown(String text) {
     return toMarkdown(text, MarkdownOutputOptions.defaultOptions());
   }

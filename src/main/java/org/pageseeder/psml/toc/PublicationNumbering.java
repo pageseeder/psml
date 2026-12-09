@@ -5,7 +5,7 @@ package org.pageseeder.psml.toc;
 
 import org.jspecify.annotations.Nullable;
 import org.pageseeder.psml.toc.FragmentNumbering.Prefix;
-import org.pageseeder.psml.util.RomanNumerals;
+import org.pageseeder.psml.util.Numerals;
 
 import java.util.*;
 import java.util.regex.Matcher;
@@ -130,14 +130,6 @@ public final class PublicationNumbering {
   private static final Pattern SCHEME_PATTERN = Pattern.compile("\\[(.*?)([0-9]+)(.*?)\\](?![\\]])");
   /** A pattern for canonical labels */
   private static final Pattern CANONICAL_PATTERN = Pattern.compile("(\\d+)\\.");
-  /** The lowercase alphabet, for convenience */
-  private static final String[] LOWERCASE_ALPHABET = new String[] { "a", "b",
-      "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p",
-      "q", "r", "s", "t", "u", "v", "w", "x", "y", "z" };
-  /** The upperase alphabet, for convenience */
-  private static final String[] UPPERCASE_ALPHABET = new String[] { "A", "B",
-      "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P",
-      "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z" };
   /**
    * Numbering of skipped levels
    */
@@ -401,24 +393,14 @@ public final class PublicationNumbering {
    * @return the numbering computed
    */
   protected static String numbering(int value, NumberType type) {
-    if (value == 0 || type == NumberType.DECIMAL)  return String.valueOf(value);
-    if (type == NumberType.LOWERROMAN) return RomanNumerals.toLowerRoman(value);
-    if (type == NumberType.UPPERROMAN) return RomanNumerals.toUpperRoman(value);
-    String[] numbers;
-    if (type == NumberType.LOWERALPHA) numbers = LOWERCASE_ALPHABET;
-    else if (type == NumberType.UPPERALPHA) numbers = UPPERCASE_ALPHABET;
-    else return String.valueOf(value);
-    StringBuilder number = new StringBuilder();
-    while (value > 0) {
-      int digit = value % numbers.length;
-      if (digit == 0) digit = numbers.length;
-      number.insert(0, numbers[digit - 1]);
-      value -= digit;
-      if (value > 0) {
-        value = value / numbers.length;
-      }
+    if (value == 0 || type == null || type == NumberType.DECIMAL)  return String.valueOf(value);
+    switch (type) {
+      case LOWERALPHA: return Numerals.toLowerAlpha(value);
+      case UPPERALPHA: return Numerals.toUpperAlpha(value);
+      case LOWERROMAN: return Numerals.toLowerRoman(value);
+      case UPPERROMAN: return Numerals.toUpperRoman(value);
+      default: return String.valueOf(value);
     }
-    return number.toString();
   }
 
 }

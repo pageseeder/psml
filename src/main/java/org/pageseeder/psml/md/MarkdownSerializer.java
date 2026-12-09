@@ -24,7 +24,7 @@ import org.pageseeder.psml.model.PSMLNode;
 import org.pageseeder.psml.model.PSMLText;
 import org.pageseeder.psml.util.DiagnosticCollector;
 import org.pageseeder.psml.util.NilDiagnosticCollector;
-import org.pageseeder.psml.util.RomanNumerals;
+import org.pageseeder.psml.util.Numerals;
 import org.pageseeder.psml.util.Subscripts;
 import org.pageseeder.psml.util.Superscripts;
 
@@ -131,7 +131,7 @@ public class MarkdownSerializer {
     return text.replaceAll("\\s+", " ");
   }
 
-  static class State {
+  private static class State {
 
     private final Deque<Name> context = new ArrayDeque<>();
 
@@ -242,13 +242,13 @@ public class MarkdownSerializer {
       switch (indent) {
         case 0:
         case 1:
-          return "(" + toAlpha(n, 'a') + ") ";
+          return "(" + Numerals.toLowerAlpha(n) + ") ";
         case 2:
-          return "(" + RomanNumerals.toLowerRoman(n) + ") ";
+          return "(" + Numerals.toLowerRoman(n) + ") ";
         case 3:
-          return "(" + toAlpha(n, 'A') + ") ";
+          return "(" + Numerals.toUpperAlpha(n) + ") ";
         case 4:
-          return "(" + RomanNumerals.toUpperRoman(n) + ") ";
+          return "(" + Numerals.toUpperRoman(n) + ") ";
         default:
           return "";
       }
@@ -259,25 +259,6 @@ public class MarkdownSerializer {
      */
     void resetParaPrefix() {
       Arrays.fill(paraPrefix, 0);
-    }
-
-    /**
-     * Returns the alphabetic numbering using the same convention as
-     * {@code PublicationNumbering}: a, b, ..., z, aa, ab, ..., az, ba, ..., zz, aaa, ...
-     *
-     * @param n     the number (1-based)
-     * @param first the first letter ('a' or 'A')
-     */
-    static String toAlpha(int n, char first) {
-      if (n <= 0) return String.valueOf(n);
-      StringBuilder out = new StringBuilder();
-      int remaining = n;
-      while (remaining > 0) {
-        remaining--;
-        out.insert(0, (char) (first + remaining % 26));
-        remaining /= 26;
-      }
-      return out.toString();
     }
 
     boolean isDescendantOf(Name name) {
