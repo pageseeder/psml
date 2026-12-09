@@ -5,6 +5,7 @@ package org.pageseeder.psml.toc;
 
 import org.jspecify.annotations.Nullable;
 import org.pageseeder.psml.toc.FragmentNumbering.Prefix;
+import org.pageseeder.psml.util.RomanNumerals;
 
 import java.util.*;
 import java.util.regex.Matcher;
@@ -137,13 +138,6 @@ public final class PublicationNumbering {
   private static final String[] UPPERCASE_ALPHABET = new String[] { "A", "B",
       "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P",
       "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z" };
-  /** The lowercase roman numerals, for convenience */
-  private static final String[] LOWERCASE_ROMAN_ALPHABET = new String[] { "i",
-      "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x"};
-  /** The uppercase roman numerals, for convenience */
-  private static final String[] UPPERCASE_ROMAN_ALPHABET = new String[] { "I",
-      "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"};
-
   /**
    * Numbering of skipped levels
    */
@@ -408,11 +402,11 @@ public final class PublicationNumbering {
    */
   protected static String numbering(int value, NumberType type) {
     if (value == 0 || type == NumberType.DECIMAL)  return String.valueOf(value);
-    String[] numbers = null;
+    if (type == NumberType.LOWERROMAN) return RomanNumerals.toLowerRoman(value);
+    if (type == NumberType.UPPERROMAN) return RomanNumerals.toUpperRoman(value);
+    String[] numbers;
     if (type == NumberType.LOWERALPHA) numbers = LOWERCASE_ALPHABET;
     else if (type == NumberType.UPPERALPHA) numbers = UPPERCASE_ALPHABET;
-    else if (type == NumberType.LOWERROMAN) numbers = LOWERCASE_ROMAN_ALPHABET;
-    else if (type == NumberType.UPPERROMAN) numbers = UPPERCASE_ROMAN_ALPHABET;
     else return String.valueOf(value);
     StringBuilder number = new StringBuilder();
     while (value > 0) {
@@ -420,7 +414,7 @@ public final class PublicationNumbering {
       if (digit == 0) digit = numbers.length;
       number.insert(0, numbers[digit - 1]);
       value -= digit;
-      if (value > 0 && type != NumberType.LOWERROMAN && type != NumberType.UPPERROMAN) {
+      if (value > 0) {
         value = value / numbers.length;
       }
     }

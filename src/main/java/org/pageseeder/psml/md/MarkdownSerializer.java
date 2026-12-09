@@ -24,6 +24,7 @@ import org.pageseeder.psml.model.PSMLNode;
 import org.pageseeder.psml.model.PSMLText;
 import org.pageseeder.psml.util.DiagnosticCollector;
 import org.pageseeder.psml.util.NilDiagnosticCollector;
+import org.pageseeder.psml.util.RomanNumerals;
 import org.pageseeder.psml.util.Subscripts;
 import org.pageseeder.psml.util.Superscripts;
 
@@ -243,11 +244,11 @@ public class MarkdownSerializer {
         case 1:
           return "(" + toAlpha(n, 'a') + ") ";
         case 2:
-          return "(" + toRoman(n).toLowerCase(Locale.ROOT) + ") ";
+          return "(" + RomanNumerals.toLowerRoman(n) + ") ";
         case 3:
           return "(" + toAlpha(n, 'A') + ") ";
         case 4:
-          return "(" + toRoman(n) + ") ";
+          return "(" + RomanNumerals.toUpperRoman(n) + ") ";
         default:
           return "";
       }
@@ -275,29 +276,6 @@ public class MarkdownSerializer {
         remaining--;
         out.insert(0, (char) (first + remaining % 26));
         remaining /= 26;
-      }
-      return out.toString();
-    }
-
-    private static final int[] ROMAN_VALUES = {1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1};
-    private static final String[] ROMAN_SYMBOLS = {"M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I"};
-
-    /**
-     * Returns the uppercase roman numeral for the specified number.
-     *
-     * <p>Falls back on decimal for numbers outside the range 1-3999.
-     *
-     * @param n the number (1-based)
-     */
-    static String toRoman(int n) {
-      if (n <= 0 || n >= 4000) return String.valueOf(n);
-      StringBuilder out = new StringBuilder();
-      int remaining = n;
-      for (int i = 0; i < ROMAN_VALUES.length; i++) {
-        while (remaining >= ROMAN_VALUES[i]) {
-          out.append(ROMAN_SYMBOLS[i]);
-          remaining -= ROMAN_VALUES[i];
-        }
       }
       return out.toString();
     }

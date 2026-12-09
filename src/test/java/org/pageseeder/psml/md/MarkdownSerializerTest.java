@@ -269,15 +269,6 @@ final class MarkdownSerializerTest {
     }
   }
 
-  @Test
-  void testRomanNumbering() {
-    assertEquals("I", MarkdownSerializer.State.toRoman(1));
-    assertEquals("IV", MarkdownSerializer.State.toRoman(4));
-    assertEquals("XIV", MarkdownSerializer.State.toRoman(14));
-    assertEquals("XL", MarkdownSerializer.State.toRoman(40));
-    assertEquals("MCMXCIV", MarkdownSerializer.State.toRoman(1994));
-  }
-
   private static String toMarkdown(String text) {
     return toMarkdown(text, MarkdownOutputOptions.defaultOptions());
   }
