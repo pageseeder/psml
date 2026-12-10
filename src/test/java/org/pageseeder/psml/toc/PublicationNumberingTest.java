@@ -358,6 +358,14 @@ final class PublicationNumberingTest {
     assertEquals("xxviii", PublicationNumbering.numbering(28, NumberType.LOWERROMAN));
     assertEquals("xxix",   PublicationNumbering.numbering(29, NumberType.LOWERROMAN));
     assertEquals("xxx",    PublicationNumbering.numbering(30, NumberType.LOWERROMAN));
+    assertEquals("xl",     PublicationNumbering.numbering(40, NumberType.LOWERROMAN));
+    assertEquals("xlix",   PublicationNumbering.numbering(49, NumberType.LOWERROMAN));
+    assertEquals("l",      PublicationNumbering.numbering(50, NumberType.LOWERROMAN));
+    assertEquals("xc",     PublicationNumbering.numbering(90, NumberType.LOWERROMAN));
+    assertEquals("xcix",   PublicationNumbering.numbering(99, NumberType.LOWERROMAN));
+    assertEquals("c",      PublicationNumbering.numbering(100, NumberType.LOWERROMAN));
+    assertEquals("cdxliv", PublicationNumbering.numbering(444, NumberType.LOWERROMAN));
+    assertEquals("mcmxciv", PublicationNumbering.numbering(1994, NumberType.LOWERROMAN));
   }
 
   @Test
@@ -392,6 +400,12 @@ final class PublicationNumberingTest {
     assertEquals("XXVIII", PublicationNumbering.numbering(28, NumberType.UPPERROMAN));
     assertEquals("XXIX",   PublicationNumbering.numbering(29, NumberType.UPPERROMAN));
     assertEquals("XXX",    PublicationNumbering.numbering(30, NumberType.UPPERROMAN));
+    assertEquals("XL",     PublicationNumbering.numbering(40, NumberType.UPPERROMAN));
+    assertEquals("L",      PublicationNumbering.numbering(50, NumberType.UPPERROMAN));
+    assertEquals("XC",     PublicationNumbering.numbering(90, NumberType.UPPERROMAN));
+    assertEquals("C",      PublicationNumbering.numbering(100, NumberType.UPPERROMAN));
+    assertEquals("MMMCMXCIX", PublicationNumbering.numbering(3999, NumberType.UPPERROMAN));
+    assertEquals("4000",   PublicationNumbering.numbering(4000, NumberType.UPPERROMAN));
   }
 
   @Test

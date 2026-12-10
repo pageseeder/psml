@@ -24,6 +24,7 @@ import org.pageseeder.psml.model.PSMLNode;
 import org.pageseeder.psml.model.PSMLText;
 import org.pageseeder.psml.util.DiagnosticCollector;
 import org.pageseeder.psml.util.NilDiagnosticCollector;
+import org.pageseeder.psml.util.Numerals;
 import org.pageseeder.psml.util.Subscripts;
 import org.pageseeder.psml.util.Superscripts;
 
@@ -237,20 +238,27 @@ public class MarkdownSerializer {
       for (int i = indent + 1; i < paraPrefix.length; i++) {
         paraPrefix[i] = 0;
       }
+      int n = paraPrefix[indent];
       switch (indent) {
         case 0:
-          return "(" + ((char) ('a' + (paraPrefix[0] - 1))) + ") ";
         case 1:
-          return "(" + ((char) ('a' + (paraPrefix[1] - 1))) + ") ";
+          return "(" + Numerals.toLowerAlpha(n) + ") ";
         case 2:
-          return "(" + ((char) ('i' + (paraPrefix[2] - 1))) + ") ";
+          return "(" + Numerals.toLowerRoman(n) + ") ";
         case 3:
-          return "(" + ((char) ('A' + (paraPrefix[3] - 1))) + ") ";
+          return "(" + Numerals.toUpperAlpha(n) + ") ";
         case 4:
-          return "(" + ((char) ('I' + (paraPrefix[4] - 1))) + ") ";
+          return "(" + Numerals.toUpperRoman(n) + ") ";
         default:
           return "";
       }
+    }
+
+    /**
+     * Reset the paragraph numbering, paragraph numbers restart after each heading.
+     */
+    void resetParaPrefix() {
+      Arrays.fill(paraPrefix, 0);
     }
 
     boolean isDescendantOf(Name name) {
@@ -870,6 +878,8 @@ public class MarkdownSerializer {
         out.append('#');
       }
       out.append(' ');
+      // Paragraph numbering restarts after any heading, except one that was deleted
+      if (!(this.diff && state.inherited == DiffOperation.DELETE)) state.resetParaPrefix();
       if (prefix != null) {
         out.append(clean(prefix)).append(' ');
       } else if ("true".equals(attr(heading, "numbered"))) {

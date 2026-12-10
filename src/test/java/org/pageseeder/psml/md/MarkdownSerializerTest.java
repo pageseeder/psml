@@ -24,6 +24,7 @@ import java.io.*;
 import java.util.Objects;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 final class MarkdownSerializerTest {
 
@@ -215,6 +216,38 @@ final class MarkdownSerializerTest {
     MarkdownSerializer serializer = new MarkdownSerializer();
     StringWriter out = new StringWriter();
     serializer.serialize(psml, out);
+  }
+
+  @Test
+  void testNumberedParaResetAfterHeading() {
+    String psml = "<fragment id=\"1\">"
+        + "<para numbered=\"true\">A</para>"
+        + "<para numbered=\"true\">B</para>"
+        + "<heading level=\"2\">Next</heading>"
+        + "<para numbered=\"true\">C</para>"
+        + "<heading level=\"2\" numbered=\"true\">Numbered</heading>"
+        + "<para numbered=\"true\" indent=\"2\">D</para>"
+        + "</fragment>";
+    String md = toMarkdown(psml);
+    assertTrue(md.contains("(a) A"), md);
+    assertTrue(md.contains("(b) B"), md);
+    assertTrue(md.contains("(a) C"), md);
+    assertTrue(md.contains("(i) D"), md);
+  }
+
+  @Test
+  void testNumberedParaAlphaAndRoman() {
+    StringBuilder psml = new StringBuilder("<fragment id=\"1\">");
+    for (int i = 0; i < 28; i++) {
+      psml.append("<para numbered=\"true\" indent=\"2\">R").append(i + 1).append("</para>");
+    }
+    psml.append("</fragment>");
+    String md = toMarkdown(psml.toString());
+    assertTrue(md.contains("(i) R1\n"), md);
+    assertTrue(md.contains("(ii) R2\n"), md);
+    assertTrue(md.contains("(iv) R4\n"), md);
+    assertTrue(md.contains("(ix) R9\n"), md);
+    assertTrue(md.contains("(xxviii) R28\n"), md);
   }
 
   private static String toMarkdown(String text) {
