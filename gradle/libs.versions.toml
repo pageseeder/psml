@@ -1,6 +1,6 @@
 [versions]
-junit = "5.14.4"
-junit-platform = "1.14.4"
+junit = "5.14.5"
+junit-platform = "1.14.5"
 saxon = "12.10"
 slf4j = "2.0.20"
 xmlunit = "2.14.0"
@@ -33,5 +33,5 @@ junit = [
 [plugins]
 cyclonedx = { id = "org.cyclonedx.bom", version = "2.4.1" }
 jreleaser = { id = "org.jreleaser", version = "1.27.0" }
-sonar = { id = "org.sonarqube", version = "7.5.0.8588" }
+sonar = { id = "org.sonarqube", version = "7.6.0.18749" }
 versions = { id = "io.github.ben-manes.versions", version = "0.67.0" }
