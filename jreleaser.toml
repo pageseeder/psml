@@ -38,7 +38,7 @@ license = "https://www.apache.org/licenses/LICENSE-2.0.txt"
 
 # Java-specific configuration
 [project.languages.java]
-groupId = "org.pageseeder"
+groupId = "org.pageseeder.psml"
 
 # Git configuration
 [release.github]
@@ -62,4 +62,5 @@ mode = "FILE"
 [deploy.maven.mavenCentral.sonatype]
 active = "ALWAYS"
 url = "https://central.sonatype.com/api/v1/publisher"
+namespace = "org.pageseeder"
 stagingRepositories = ["build/staging-deploy"]

@@ -1,13 +1,38 @@
-[![Maven Central](https://img.shields.io/maven-central/v/org.pageseeder/pso-psml.svg?label=Maven%20Central)](https://search.maven.org/search?q=g:%22org.pageseeder%22%20AND%20a:%22pso-psml%22)
+[![Maven Central](https://img.shields.io/maven-central/v/org.pageseeder.psml/pso-psml.svg?label=Maven%20Central)](https://central.sonatype.com/artifact/org.pageseeder.psml/pso-psml)
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=pageseeder_psml&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=pageseeder_psml)
 [![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=pageseeder_psml&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=pageseeder_psml)
-[![javadoc](https://javadoc.io/badge2/org.pageseeder/pso-psml/javadoc.svg)](https://javadoc.io/doc/org.pageseeder/pso-psml)
+[![javadoc](https://javadoc.io/badge2/org.pageseeder.psml/pso-psml/javadoc.svg)](https://javadoc.io/doc/org.pageseeder.psml/pso-psml)
 
 # PSML
 
 A Java 11 library for manipulating the [PageSeeder Markup Language](https://dev.pageseeder.com/api/psml.html) (PSML).
 It provides a DOM-like model, format parsers (Markdown, HTML), template processing, document diffing, TOC generation,
 and document splitting.
+
+## Maven coordinates
+
+Starting with version 1.9.0, the group ID is `org.pageseeder.psml`. The artifact ID remains
+`pso-psml`, and Java package names remain `org.pageseeder.psml.*`.
+
+Maven:
+
+```xml
+<dependency>
+  <groupId>org.pageseeder.psml</groupId>
+  <artifactId>pso-psml</artifactId>
+  <version>1.9.0</version>
+</dependency>
+```
+
+Gradle:
+
+```kotlin
+implementation("org.pageseeder.psml:pso-psml:1.9.0")
+```
+
+Update dependencies that use `org.pageseeder:pso-psml` to the new group ID. Version 1.9.0
+also publishes a relocation POM at `org.pageseeder:pso-psml:1.9.0`, so builds using those
+coordinates can discover the move. Earlier versions remain at their original coordinates.
 
 ## Packages
 
